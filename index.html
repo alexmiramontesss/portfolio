@@ -401,7 +401,7 @@ const DRAW = {
 };
 
 function media(p, cls) {
-  if (p.cover) return `<div class="media ${p.fit === "cover" && cls !== "lead" ? "cover" : ""}"><img src="${IMG + p.cover}" alt="${esc(p.coverAlt || p.title)}" loading="lazy"></div>`;
+  if (p.cover) return `<div class="media ${p.fit === "cover" && cls !== "lead" ? "cover" : ""}"><img src="${IMG + p.cover}" alt="${esc(p.coverAlt || p.title)}" loading="lazy"${p.coverPos ? ` style="object-position:center ${p.coverPos}"` : ""}></div>`;
   return `<div class="media ${cls || ""}">${DRAW[p.draw]}</div>`;
 }
 
@@ -466,8 +466,8 @@ const PROJECTS = [
   {
     id: "drip-detector", title: "Drip Detector conductivity instrument", category: "Electronics", year: "2026", date: "Spring 2026",
     course: "ES 50 · Introduction to Electrical Engineering",
-    cover: "drip-schematic.jpg", coverAlt: "Full circuit schematic of the Drip Detector.",
-    coverCaption: "Full schematic: the probe voltage divider into A0, a 16×2 LCD, three LEDs, and a buzzer.",
+    cover: "drip-cover.jpg", fit: "cover", coverAlt: "The Drip Detector at the ES 50 design fair: a blue taped enclosure with an LCD, a Twinkle Twinkle Little Star note sheet, and red cups of test liquid labeled C through G.",
+    coverCaption: "The instrument at the ES 50 design fair. Each cup is a test solution labeled with the note it plays.",
     summary: "An Arduino instrument that measures how well a liquid conducts electricity and plays it back as musical notes, LEDs, and a live resistance readout.",
     role: "Team of three. Circuit build, Arduino firmware, threshold calibration, and testing.",
     status: "Demonstrated at the ES 50 design fair.",
@@ -501,8 +501,9 @@ const PROJECTS = [
       ]]
     ],
     photos: [
-      ["drip-team-fair.jpg", "Our team at the ES 50 design fair. Each cup is a test solution labeled with the note it plays."],
-      ["drip-schematic.jpg", "Full circuit schematic."],
+      ["drip-device-full.jpg", "The full setup: the enclosure and LCD, the note sheet, and one test cup for each note."],
+      ["drip-team-fair.jpg", "Our team at the ES 50 design fair."],
+      ["drip-schematic.jpg", "Full circuit schematic: the probe voltage divider into A0, a 16×2 LCD, three LEDs, and a buzzer."],
       ["drip-block-diagram.jpg", "Block diagram from liquid sample to LCD, LEDs, and buzzer."],
       ["drip-code-1.jpg", "Arduino code, part 1: averaging, band mapping, and resistance calculation."],
       ["drip-code-2.jpg", "Arduino code, part 2: LEDs, note labels, buzzer, and LCD output."]
