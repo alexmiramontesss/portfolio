@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alex Miramontes Portfolio</title>
+<meta name="claude:search" content="A mechanical engineering student portfolio with project pages, an experience page, an about page and contact details. Visitors browse project cards and open write-ups with photos, CAD, calculations and lessons learned. Clean white layout with blue accents, similar to a personal engineering portfolio or résumé site.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="I'm a third-year mechanical engineering student at Harvard College, Class of 2028. I design, analyze, and build mechanical and electromechanical systems.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -544,6 +545,46 @@ const PROJECTS = [
     ]
   },
   {
+    id: "egg-drop-suspension", title: "Two-stage egg drop suspension", category: "Mechanical systems", year: "2026", date: "Fall 2026",
+    course: "ES 125 · Mechanical Systems",
+    cover: "egg-built.jpg", fit: "cover", coverAlt: "The built two-stage suspension: three plywood plates with angled shocks on top and vertical shocks below.",
+    coverCaption: "The built device: four angled shocks in the upper stage, eight vertical shocks in the lower stage.",
+    summary: "A two-stage spring-damper suspension built from 12 RC-car shocks to protect an egg in a drop. Our model predicted 52 g at 5 ft. We measured 86.6 g, and working out why taught me more than the build did.",
+    role: "Team of four (Eggsponential Decay). Dynamic model, stiffness and damping analysis, presentation.",
+    status: "Competed December 2026. Egg survived the 1 ft drop.",
+    stats: [["12", "shocks in two stages, the kit maximum"], ["52 g", "predicted peak at 5 ft, from a two-mass model"], ["86.6 g", "measured peak at 5 ft"]],
+    tools: "Two-mass spring-damper modeling, Python (numerical simulation), SolidWorks, Laser cutting, 3D printing",
+    sections: [
+      ["The challenge", [
+        "An egg rides in a 1.05 kg carriage that slides down vertical rails. Our job was to design the suspension that bolts underneath it, using only the kit: 12 Traxxas RC-car shocks with 30 mm of stroke, one spring per shock, silicone oil in three weights, plywood, and ¼-20 hardware. Each drop was scored on height, peak acceleration, device mass, and device height, and a cracked egg scored zero."
+      ]],
+      ["Two stages, two jobs", [
+        "We stacked two stages in series. The <strong>lower stage</strong> has 8 vertical shocks with stiffer springs and heavy 60 wt oil. It hits the ground first and carries everything above it, so it needed to be strong and to absorb most of the energy. The <strong>upper stage</strong> has 4 shocks tilted about 60° with lighter 40 wt oil, so the carriage settles more gently.",
+        "Tilting the upper shocks did two useful things. A tilted shock's vertical stiffness scales by sin² of its angle, so each one counts for ¾ of its spring rate. And because the angle flattens as it compresses, 30 mm of shock stroke turns into about 37.6 mm of vertical travel. Two stiffnesses in series combine like resistors in parallel:"
+      ], `<div class="eq">k = k<sub>upper</sub> · k<sub>lower</sub> / (k<sub>upper</sub> + k<sub>lower</sub>) = 1854 · 4160 / (1854 + 4160) ≈ 1,282 N/m</div>`],
+      ["Predicting the peak", [
+        "I modeled the device as two masses: the carriage and top plate on the upper stage, and the middle plate on the lower stage. From a 5 ft drop the device hits the ground at about 5.47 m/s. Solving the coupled equations of motion predicted a peak carriage acceleration of about <strong>511 m/s², or 52 g</strong>, early in the first compression, while both stages stayed inside their stroke."
+      ]],
+      ["What happened at the drop", [
+        "The device measured <strong>86.6 g at 5 ft</strong>, <strong>109 g at 3 ft</strong>, and <strong>29 g at 1 ft</strong>. The egg broke at 5 ft and 3 ft and survived at 1 ft. At 5 ft, the real peak was about 1.7 times what the model predicted."
+      ]],
+      ["Why the model missed", [
+        "The model assumed each damper's rated coefficient held at impact speed. Matching our measurements would take roughly 1.25 to 1.7 times that damping, which fits silicone oil behaving more stiffly at high speed than in its rated test. Spring preload, which we did not model, would push the peak higher too.",
+        "The bigger lesson was about travel. A device that stops from speed v over distance d sees at least an acceleration of v² / 2d. With only about 68 mm of combined vertical travel, even a perfect suspension could not get below about 22 g at 5 ft. Teams that used lever linkages got several times more travel from the same 30 mm shocks. We spent our design effort tuning springs and oil, when the stroke limit was setting the floor."
+      ], `<div class="eq">a<sub>min</sub> = v² / (2d) = 5.47² / (2 · 0.068) ≈ 220 m/s² ≈ 22 g</div>`],
+      ["The next design decision", [
+        "I would start from travel instead of stiffness: a linkage that multiplies the shocks' 30 mm stroke into far more vertical motion, then lighter oil so the device is not so heavily overdamped. I would also measure one shock's damping at impact speed before trusting a model built on its rated value."
+      ]]
+    ],
+    photos: [
+      ["egg-built.jpg", "The built two-stage suspension."],
+      ["egg-cad-iso.jpg", "CAD of the assembly, with printed linkage supports and landing feet."],
+      ["egg-cad-side.jpg", "Side view: angled upper shocks and vertical lower shocks."],
+      ["egg-stiffness-calcs.jpg", "Stage stiffness and damping, including the sin² angle factor."],
+      ["egg-equations-of-motion.jpg", "Two-mass equations of motion used to predict the peak acceleration."]
+    ]
+  },
+  {
     id: "virtual-closet", title: "Virtual Closet web app", category: "Software", year: "2024", date: "Fall 2024",
     course: "CS50 · Introduction to Computer Science",
     cover: "closet-outfit-builder.jpg", coverAlt: "The outfit builder page, showing a jacket, camo pants, and sneakers stacked into one outfit.",
@@ -796,7 +837,7 @@ function viewAbout() {
       <div class="prose">
         <p class="lead" style="color:var(--ink)">I'm Alejandro Miramontes Rodriguez, and I go by Alex. I'm a third-year mechanical engineering student at Harvard College, from Denver, Colorado.</p>
         <p>Before I studied engineering, I practiced it in a shop. From 2020 to 2024 I worked at A&amp;A Brothers Trucking, my family's company, diagnosing and repairing engines, brakes, suspension, and electrical systems on a five-truck fleet. Finding a fault meant testing one subsystem at a time until the problem had nowhere left to hide, and I still work that way.</p>
-        <p>At Harvard I have carried that into design: sizing gear ratios from free-body diagrams for a robot that won its tournament, refining a truss bridge through eight rounds of FEA until it held about 1,300 times its own weight, and pivoting a failing sensor project into an instrument that worked. I have also worked outside mechanical engineering, building a system in Madrid that diagnoses an AI's mistakes on invoices and proposes fixes for a person to approve and researching labor markets at the Common Sense Institute.</p>
+        <p>At Harvard I have carried that into design: sizing gear ratios from free-body diagrams for a robot that won its tournament, refining a truss bridge through eight rounds of FEA until it held about 1,300 times its own weight, predicting an egg drop suspension's peak acceleration and then working out why the real drop came in higher, and pivoting a failing sensor project into an instrument that worked. I have also worked outside mechanical engineering, building a system in Madrid that diagnoses an AI's mistakes on invoices and proposes fixes for a person to approve and researching labor markets at the Common Sense Institute.</p>
         <p>I'm looking for engineering internships where I can design, build, and test real hardware.</p>
         <div class="actions"><a class="btn dark" href="#projects">See my projects</a><a class="btn" href="${RESUME}" target="_blank" rel="noopener">Download résumé</a></div>
       </div>
