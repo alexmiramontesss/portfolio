@@ -551,7 +551,7 @@ const PROJECTS = [
     coverCaption: "The built device: four angled shocks in the upper stage, eight vertical shocks in the lower stage.",
     summary: "A two-stage spring-damper suspension built from 12 RC-car shocks to protect an egg in a drop. Our model predicted 52 g at 5 ft. We measured 86.6 g, and working out why taught me more than the build did.",
     role: "Team of four (Eggsponential Decay). Dynamic model, stiffness and damping analysis, presentation.",
-    status: "Competed December 2026. Egg survived the 1 ft drop.",
+    status: "Tested December 2026 at 5 ft, 3 ft, and 1 ft. Predicted 52 g at 5 ft, measured 86.6 g.",
     stats: [["12", "shocks in two stages, the kit maximum"], ["52 g", "predicted peak at 5 ft, from a two-mass model"], ["86.6 g", "measured peak at 5 ft"]],
     tools: "Two-mass spring-damper modeling, Python (numerical simulation), SolidWorks, Laser cutting, 3D printing",
     sections: [
@@ -566,8 +566,8 @@ const PROJECTS = [
         "I modeled the device as two masses: the carriage and top plate on the upper stage, and the middle plate on the lower stage. From a 5 ft drop the device hits the ground at about 5.47 m/s. Solving the coupled equations of motion predicted a peak carriage acceleration of about <strong>511 m/s², or 52 g</strong>, early in the first compression, while both stages stayed inside their stroke."
       ]],
       ["What happened at the drop", [
-        "The device measured <strong>86.6 g at 5 ft</strong>, <strong>109 g at 3 ft</strong>, and <strong>29 g at 1 ft</strong>. The egg broke at 5 ft and 3 ft and survived at 1 ft. At 5 ft, the real peak was about 1.7 times what the model predicted."
-      ]],
+        "We tested the device at three heights and recorded the peak acceleration each time. At 5 ft, the real peak was about 1.7 times what the model predicted."
+      ], `<dl class="results"><div><dt>86.6 g</dt><dd>Peak acceleration at 5 ft (model predicted 52 g)</dd></div><div><dt>109 g</dt><dd>Peak acceleration at 3 ft</dd></div><div><dt>29 g</dt><dd>Peak acceleration at 1 ft</dd></div></dl>`],
       ["Why the model missed", [
         "The model assumed each damper's rated coefficient held at impact speed. Matching our measurements would take roughly 1.25 to 1.7 times that damping, which fits silicone oil behaving more stiffly at high speed than in its rated test. Spring preload, which we did not model, would push the peak higher too.",
         "The bigger lesson was about travel. A device that stops from speed v over distance d sees at least an acceleration of v² / 2d. With only about 68 mm of combined vertical travel, even a perfect suspension could not get below about 22 g at 5 ft. Teams that used lever linkages got several times more travel from the same 30 mm shocks. We spent our design effort tuning springs and oil, when the stroke limit was setting the floor."
